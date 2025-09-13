@@ -1,0 +1,98 @@
+% Pandoc LaTeX template for to-do pages
+
+\documentclass[11pt]{article}
+
+% ---- Page setup ----
+\usepackage[
+  paperwidth=110mm,
+  paperheight=160mm,
+  top=6mm,bottom=8mm,
+  left=7mm,right=7mm
+]{geometry}
+
+\usepackage{fontspec}
+% Choose a system font that has good checkbox glyphs
+\setmainfont{Helvetica Neue}[
+  Ligatures=TeX,
+  Scale=1.0
+]
+
+\usepackage[normalem]{ulem} % for \sout{} (strikethrough)
+\providecommand{\st}{\sout}
+
+\usepackage{setspace}
+\setstretch{1.25}          % slightly more breathing room
+
+\usepackage{amssymb}
+
+\usepackage{xcolor}
+\definecolor{sectioncolor}{rgb}{0.05,0.2,0.35}     % navy
+\definecolor{subsectioncolor}{rgb}{0.15,0.35,0.45} % muted teal
+\color{black!85}                                   % task text
+
+\usepackage{pagecolor}
+\pagecolor{blue!10!cyan!20!white}
+
+\usepackage{enumitem}
+% Make task list items spacious and readable
+\setlist[itemize]{itemsep=6pt, topsep=4pt, leftmargin=*, labelsep=8pt}
+\setlist[enumerate]{itemsep=6pt, topsep=4pt, leftmargin=*}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\graysout}[1]{%
+  {\color{gray}%
+   \renewcommand{\ULthickness}{1.2pt}% line thickness
+   \sout{#1}}%
+}
+\renewcommand{\st}{\graysout}
+
+% Let Pandoc task list unicode glyphs render nicely:
+%   [ ] -> ☐  (U+2610)
+%   [x] -> ☑  (U+2611)
+%   [-] -> ⨯ or similar (Pandoc outputs ✓/✗ depending on writer)
+
+% No page numbers / headers/footers
+\usepackage{fancyhdr}
+\pagestyle{empty}
+
+% Tighter heading styles for small screens
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{sectioncolor}}{\thesection}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.3em}{0.4em}
+\titleformat{\subsection}{\normalsize\bfseries\color{subsectioncolor}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.3em}{0.3em}
+
+% Create a page break before every H1 so each becomes a “screen page”
+\let\oldsection\section
+\renewcommand{\section}{\clearpage\oldsection}
+
+% Remove paragraph indents
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% ----- Pandoc variables -----
+$if(title)$
+\title{$title$}
+$endif$
+$if(author)$
+\author{$for(author)$$author$$sep$ \and $endfor$}
+$endif$
+$if(date)$
+\date{$date$}
+$else$
+\date{}
+$endif$
+
+\begin{document}
+\setcounter{secnumdepth}{0}
+$if(title)$
+{\LARGE\bfseries $title$}\par
+$if(date)$\vspace{2pt}{\small $date$}\par$endif$
+\vspace{6pt}
+$endif$
+
+$body$
+
+\end{document}
